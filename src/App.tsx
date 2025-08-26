@@ -1,21 +1,24 @@
 // App.jsx
-import { useEffect, useState } from "react";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { useState } from "react";
 
 function App() {
   const [input, setInput] = useState("");
   const [summary, setSummary] = useState("");
   const [loading, setLoading] = useState(false);
-let lastRequestTime = 0;
 
 const handleSummarize = async () => {
+  try {
+setLoading(true)
   const res = await fetch("/api/summarize", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text: input }),
   });
   const data = await res.json();
-  console.log(data.summary);
+  setSummary(data.summary)
+  } catch (err) {
+    console.log("error", err);
+  }
 };
 
   return (
